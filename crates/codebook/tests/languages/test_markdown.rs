@@ -201,3 +201,43 @@ fn test_markdown_code_block_escape_sequences_separate_words() {
     let sample_text = "Some prose.\n\n```python\nprint(\"this\\nis\\tindented wrold\")\n```\n";
     assert_spelling_at(LanguageType::Markdown, sample_text, &[("wrold", &[0])]);
 }
+
+#[test]
+fn test_markdown_yaml_front_matter() {
+    let sample_text = r#"---
+top:
+  key: valeu
+  others:
+    - wunn
+    - teww
+---
+
+# My Markdown Doqueuement
+
+"#;
+    assert_spelling(
+        LanguageType::Markdown,
+        sample_text,
+        &["valeu", "wunn", "teww", "Doqueuement"],
+        &[],
+    );
+}
+
+#[test]
+fn test_markdown_toml_front_matter() {
+    let sample_text = r#"+++
+[top]
+key = "valeu"
+others = ["wunn", "teww"]
++++
+
+# My Markdown Doqueuement
+
+"#;
+    assert_spelling(
+        LanguageType::Markdown,
+        sample_text,
+        &["valeu", "wunn", "teww", "Doqueuement"],
+        &[],
+    );
+}
